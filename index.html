@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Cup Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">FIFA World Cup 2026 tracker</p>
+        <h1>World Cup Pulse</h1>
+        <p class="hero-copy">
+          Follow Canada, France, Brazil, and South Korea with live scores, last
+          results, and the next kickoff in Vancouver time.
+        </p>
+        <div class="meta-row">
+          <span id="last-updated">Loading latest scoreboard...</span>
+          <button id="refresh-button" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="note-strip">
+          <p>
+            All kickoffs below are shown in <strong>America/Vancouver</strong>.
+            In June 2026 that means <strong>PDT</strong>, not PST.
+          </p>
+        </section>
+
+        <section class="bracket-board">
+          <div class="board-heading">
+            <p class="eyebrow">Tracked routes</p>
+            <h2>Bracket View</h2>
+          </div>
+          <section class="cards-grid" id="team-grid" aria-live="polite"></section>
+        </section>
+      </main>
+    </div>
+
+    <template id="team-card-template">
+      <article class="team-card">
+        <div class="card-topline">
+          <div class="team-lockup">
+            <div class="team-flag" aria-hidden="true"></div>
+            <div>
+              <p class="team-label"></p>
+              <h2 class="team-name"></h2>
+            </div>
+          </div>
+          <span class="status-pill"></span>
+        </div>
+
+        <div class="bracket-path">
+          <span class="path-node path-node-current" aria-hidden="true"></span>
+          <span class="path-stem" aria-hidden="true"></span>
+          <span class="path-node path-node-next" aria-hidden="true"></span>
+        </div>
+
+        <section class="match-panel current-panel">
+          <div class="panel-heading-row">
+            <p class="panel-label">Current / latest match</p>
+            <p class="group-label"></p>
+          </div>
+          <div class="matchup-row match-name"></div>
+          <div class="scoreline"></div>
+          <p class="match-detail"></p>
+        </section>
+
+        <section class="match-panel next-panel">
+          <p class="panel-label">Next match</p>
+          <div class="matchup-row next-name"></div>
+          <p class="next-kickoff"></p>
+          <p class="next-venue"></p>
+        </section>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
